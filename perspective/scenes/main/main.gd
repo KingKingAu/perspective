@@ -15,7 +15,7 @@ var cam_rots = {
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	Global.transition.connect(transition)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -36,6 +36,7 @@ func transition():
 	var tween_time = 1
 	t.tween_property(cam, "rotation_degrees", cam_rots[target_mode], tween_time)
 	t.tween_property(cam, "position", cam_pos[target_mode], tween_time)
+	t.tween_property(player, "global_position:z", Global.current_layer_z, tween_time)
 	await t.finished
 	Global.current_mode = target_mode
-	
+	Global.transitioned.emit()

@@ -8,7 +8,7 @@
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c27ow"]
-radius = 0.8
+radius = 0.4
 height = 2.25
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dovo2"]
@@ -261,19 +261,20 @@ texture = SubResource("ViewportTexture_lvxji")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=184278857]
 shape = SubResource("CapsuleShape3D_c27ow")
 
-[node name="SubViewport" type="SubViewport" parent="." unique_id=1471783360]
-transparent_bg = true
-size = Vector2i(160, 240)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SubViewport" unique_id=551008503]
-material = SubResource("ShaderMaterial_dovo2")
-position = Vector2(80, 120)
-sprite_frames = SubResource("SpriteFrames_x7p2l")
-animation = &"walk_side"
-frame_progress = 0.03867286
-
 [node name="coyote" type="Timer" parent="." unique_id=1433670810]
 one_shot = true
 
 [node name="jump buffer" type="Timer" parent="." unique_id=1003251109]
 one_shot = true
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1471783360]
+transparent_bg = true
+size = Vector2i(320, 240)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SubViewport" unique_id=551008503]
+material = SubResource("ShaderMaterial_dovo2")
+position = Vector2(160, 120)
+sprite_frames = SubResource("SpriteFrames_x7p2l")
+animation = &"walk_side"
+frame_progress = 0.21979766
+offset = Vector2(40, 0)

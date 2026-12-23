@@ -17,6 +17,7 @@ extends CharacterBody3D
 
 var was_on_floor := false
 
+
 func _physics_process(delta: float) -> void:
 	match Global.current_mode:
 		Global.Mode.SIDE_SCROLLING:
@@ -24,15 +25,13 @@ func _physics_process(delta: float) -> void:
 			if direction:
 				velocity.x = direction * SPEED
 				if direction > 0:
-					anim.flip_h = true
+					anim.scale.x = -1
 				elif direction < 0:
-					anim.flip_h = false
+					anim.scale.x = 1
 				anim.play("walk_side")
-				if !is_on_floor():
-					anim.pause()
 			else:
 				velocity.x = move_toward(velocity.x, 0, SPEED)
-				anim.play("idle_side")
+				anim.play(anim.animation.replace("walk", "idle"))
 			
 			if was_on_floor and !is_on_floor() and velocity.y <= 0.0:
 				coyote_timer.start(coyote_time)
@@ -52,7 +51,6 @@ func _physics_process(delta: float) -> void:
 			velocity.z = 0
 		
 		Global.Mode.TOP_DOWN:
-			
 			# Get the input direction and handle the movement/deceleration.
 			# As good practice, you should replace UI actions with custom gameplay actions.
 			var input_dir := Input.get_vector("left", "right", "up", "down")
@@ -63,9 +61,9 @@ func _physics_process(delta: float) -> void:
 				
 				if direction.x:
 					if direction.x > 0:
-						anim.flip_h = true
+						anim.scale.x = -1
 					elif direction.x < 0:
-						anim.flip_h = false
+						anim.scale.x = 1
 					
 					if direction.z > 0:
 						anim.play("walk_front_diagonal")
@@ -86,6 +84,7 @@ func _physics_process(delta: float) -> void:
 				var idle_anim = anim.animation.replace("walk", "idle")
 				anim.play(idle_anim)
 				
+			Global.current_layer_z = round(global_position.z)
 			
 		Global.Mode.TRANSITION:
 			velocity = Vector3.ZERO
@@ -94,6 +93,7 @@ func _physics_process(delta: float) -> void:
 	if !is_on_floor():
 		velocity += get_gravity() * delta
 		sprite.scale = sprite.scale.lerp(sprite_initial_scale * Vector3(0.65, 1.35, 1), 20.0 * delta)
+		anim.pause()
 	
 	if is_on_floor() and !was_on_floor:
 		sprite.scale = sprite_initial_scale * Vector3(1.35, 0.65, 1)
@@ -102,6 +102,6 @@ func _physics_process(delta: float) -> void:
 	sprite.scale = sprite.scale.lerp(sprite_initial_scale * Vector3.ONE, delta * 20.0)
 	
 	if Input.is_action_just_pressed("transition"):
-		main.transition()
+		Global.transition.emit()
 	
 	move_and_slide()
