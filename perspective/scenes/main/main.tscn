@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://ccftvc5d37obc"]
 
+[ext_resource type="PackedScene" uid="uid://busbnuw6a4ia8" path="res://scenes/block/block.tscn" id="1_iuonh"]
+[ext_resource type="PackedScene" uid="uid://bibg6n7vuwpt7" path="res://scenes/player/player.tscn" id="2_k2fmo"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vom5j"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -11,24 +14,54 @@ sky_material = SubResource("ProceduralSkyMaterial_vom5j")
 background_mode = 2
 sky = SubResource("Sky_hyk8p")
 
-[sub_resource type="BoxMesh" id="BoxMesh_k2fmo"]
-size = Vector3(7, 1, 1)
-
 [node name="main" type="Node3D" unique_id=1604494965]
-
-[node name="env" type="Node3D" parent="." unique_id=1671718706]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="env" unique_id=264710189]
-environment = SubResource("Environment_iuonh")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="env" unique_id=612004126]
-transform = Transform3D(0.8660253, 0.43301284, -0.25000006, 2.780595e-08, 0.49999994, 0.86602545, 0.5000001, -0.75, 0.4330126, 0, 0, 0)
-shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1501490684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 8)
 projection = 1
 size = 20.0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1509369605]
-mesh = SubResource("BoxMesh_k2fmo")
+[node name="world" type="Node3D" parent="." unique_id=106029063]
+
+[node name="env" type="Node3D" parent="world" unique_id=1671718706]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="world/env" unique_id=264710189]
+environment = SubResource("Environment_iuonh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="world/env" unique_id=612004126]
+transform = Transform3D(0.8660253, 0.43301284, -0.25000006, 2.780595e-08, 0.49999994, 0.86602545, 0.5000001, -0.75, 0.4330126, 0, 0, 0)
+shadow_enabled = true
+
+[node name="level" type="Node3D" parent="world" unique_id=324400016]
+
+[node name="block" parent="world/level" unique_id=1317118464 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="block2" parent="world/level" unique_id=1524197996 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="block3" parent="world/level" unique_id=1506094801 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="block4" parent="world/level" unique_id=1037147541 instance=ExtResource("1_iuonh")]
+
+[node name="block5" parent="world/level" unique_id=488966330 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="block6" parent="world/level" unique_id=1704060213 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+
+[node name="block7" parent="world/level" unique_id=1583714113 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="block8" parent="world/level" unique_id=1834298472 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="block9" parent="world/level" unique_id=646628108 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+
+[node name="block10" parent="world/level" unique_id=1600696332 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="player" parent="." unique_id=451196366 instance=ExtResource("2_k2fmo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

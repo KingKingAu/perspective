@@ -1,6 +1,23 @@
 [gd_scene format=3 uid="uid://bibg6n7vuwpt7"]
 
 [ext_resource type="Texture2D" uid="uid://dljfkl35bt4id" path="res://assets/art/nova_spritesheet.png" id="1_8afob"]
+[ext_resource type="Script" uid="uid://dikpyj0j2dfwx" path="res://scenes/player/player.gd" id="1_gmlin"]
+[ext_resource type="Shader" uid="uid://b5opq2pb1cgnc" path="res://assets/shaders/random_displacement.gdshader" id="2_dovo2"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_lvxji"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c27ow"]
+radius = 0.8
+height = 2.25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dovo2"]
+shader = ExtResource("2_dovo2")
+shader_parameter/interval = 0.4
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 1.5
+shader_parameter/intensityY = 1.5
+shader_parameter/seed = 42.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dovo2"]
 atlas = ExtResource("1_8afob")
@@ -230,10 +247,33 @@ animations = [{
 "speed": 6.0
 }]
 
-[node name="player" type="CharacterBody3D" unique_id=451196366]
+[node name="player" type="CharacterBody3D" unique_id=451196366 node_paths=PackedStringArray("anim", "sprite", "coyote_timer", "jump_buffer_timer")]
+script = ExtResource("1_gmlin")
+anim = NodePath("SubViewport/AnimatedSprite2D")
+sprite = NodePath("Sprite3D")
+coyote_timer = NodePath("coyote")
+jump_buffer_timer = NodePath("jump buffer")
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1125224549]
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1236061657]
+billboard = 1
+texture = SubResource("ViewportTexture_lvxji")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=184278857]
+shape = SubResource("CapsuleShape3D_c27ow")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1471783360]
+transparent_bg = true
+size = Vector2i(160, 240)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SubViewport" unique_id=551008503]
+material = SubResource("ShaderMaterial_dovo2")
+position = Vector2(80, 120)
 sprite_frames = SubResource("SpriteFrames_x7p2l")
-animation = &"idle_front"
-autoplay = "idle_front"
-frame_progress = 0.043373365
+animation = &"walk_side"
+frame_progress = 0.9506859
+
+[node name="coyote" type="Timer" parent="." unique_id=1433670810]
+one_shot = true
+
+[node name="jump buffer" type="Timer" parent="." unique_id=1003251109]
+one_shot = true
