@@ -4,19 +4,19 @@
 [ext_resource type="Script" uid="uid://dikpyj0j2dfwx" path="res://scenes/player/player.gd" id="1_gmlin"]
 [ext_resource type="Shader" uid="uid://b5opq2pb1cgnc" path="res://assets/shaders/random_displacement.gdshader" id="2_dovo2"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_lvxji"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_gmlin"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c27ow"]
-radius = 0.4
-height = 2.25
+radius = 0.35
+height = 1.8
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dovo2"]
 shader = ExtResource("2_dovo2")
-shader_parameter/interval = 0.4
+shader_parameter/interval = 0.2
 shader_parameter/timeDelay = 0.0
-shader_parameter/intensityX = 1.5
-shader_parameter/intensityY = 1.5
+shader_parameter/intensityX = 2.0
+shader_parameter/intensityY = 2.0
 shader_parameter/seed = 42.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dovo2"]
@@ -38,6 +38,26 @@ region = Rect2(0, 1440, 160, 240)
 [sub_resource type="AtlasTexture" id="AtlasTexture_75vfm"]
 atlas = ExtResource("1_8afob")
 region = Rect2(480, 1200, 160, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28m0y"]
+atlas = ExtResource("1_8afob")
+region = Rect2(320, 960, 160, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uniwh"]
+atlas = ExtResource("1_8afob")
+region = Rect2(160, 720, 160, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqsei"]
+atlas = ExtResource("1_8afob")
+region = Rect2(160, 480, 160, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tffgl"]
+atlas = ExtResource("1_8afob")
+region = Rect2(160, 240, 160, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4nxn"]
+atlas = ExtResource("1_8afob")
+region = Rect2(480, 0, 160, 240)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0owmy"]
 atlas = ExtResource("1_8afob")
@@ -163,6 +183,46 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_28m0y")
+}],
+"loop": 1,
+"name": &"jump_back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uniwh")
+}],
+"loop": 1,
+"name": &"jump_back_diagonal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqsei")
+}],
+"loop": 1,
+"name": &"jump_front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tffgl")
+}],
+"loop": 1,
+"name": &"jump_front_diagonal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4nxn")
+}],
+"loop": 1,
+"name": &"jump_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_0owmy")
 }, {
 "duration": 1.0,
@@ -251,12 +311,16 @@ animations = [{
 script = ExtResource("1_gmlin")
 anim = NodePath("SubViewport/AnimatedSprite2D")
 sprite = NodePath("Sprite3D")
+sprite_initial_scale = Vector3(0.75, 0.75, 0.75)
 coyote_timer = NodePath("coyote")
 jump_buffer_timer = NodePath("jump buffer")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1236061657]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+cast_shadow = 0
 billboard = 1
-texture = SubResource("ViewportTexture_lvxji")
+alpha_cut = 1
+texture = SubResource("ViewportTexture_gmlin")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=184278857]
 shape = SubResource("CapsuleShape3D_c27ow")
@@ -275,6 +339,5 @@ size = Vector2i(320, 240)
 material = SubResource("ShaderMaterial_dovo2")
 position = Vector2(160, 120)
 sprite_frames = SubResource("SpriteFrames_x7p2l")
-animation = &"walk_side"
-frame_progress = 0.21979766
+animation = &"jump_back_diagonal"
 offset = Vector2(40, 0)

@@ -17,6 +17,7 @@ extends CharacterBody3D
 
 var was_on_floor := false
 
+var last_y := 0
 
 func _physics_process(delta: float) -> void:
 	match Global.current_mode:
@@ -43,7 +44,7 @@ func _physics_process(delta: float) -> void:
 				velocity.y = JUMP_VELOCITY
 				coyote_timer.stop()
 				jump_buffer_timer.stop()
-				anim.play("idle_side")
+				anim.play("idle" + anim.animation.erase(0, 4))
 			
 			elif Input.is_action_just_released("jump") and velocity.y > 0:
 				velocity.y /= 2.0
@@ -81,27 +82,39 @@ func _physics_process(delta: float) -> void:
 				velocity.x = move_toward(velocity.x, 0, SPEED)
 				velocity.z = move_toward(velocity.z, 0, SPEED)
 				
-				var idle_anim = anim.animation.replace("walk", "idle")
-				anim.play(idle_anim)
+				anim.play(anim.animation.replace("walk", "idle"))
 				
+			Global.current_layer_y = round(global_position.y - 2)
 			Global.current_layer_z = round(global_position.z)
+			
+			if Global.current_layer_y != last_y:
+				last_y = Global.current_layer_y
+				Global.current_layer_y = Global.current_layer_y
+				Global.refresh_blocks.emit(Global.Mode.TOP_DOWN)
 			
 		Global.Mode.TRANSITION:
 			velocity = Vector3.ZERO
-			anim.pause()
+			anim.play("idle" + anim.animation.erase(0, 4))
+			
 	
 	if !is_on_floor():
 		velocity += get_gravity() * delta
 		sprite.scale = sprite.scale.lerp(sprite_initial_scale * Vector3(0.65, 1.35, 1), 20.0 * delta)
-		anim.pause()
+		
+		anim.play("jump" + anim.animation.erase(0, 4))
 	
 	if is_on_floor() and !was_on_floor:
 		sprite.scale = sprite_initial_scale * Vector3(1.35, 0.65, 1)
+		anim.play("idle" + anim.animation.erase(0, 4))
 	
 	was_on_floor = is_on_floor()
-	sprite.scale = sprite.scale.lerp(sprite_initial_scale * Vector3.ONE, delta * 20.0)
+	sprite.scale = sprite.scale.lerp(sprite_initial_scale, delta * 20.0)
 	
 	if Input.is_action_just_pressed("transition"):
+		Global.current_layer_y = roundi(global_position.y - 2)
+		Global.current_layer_z = roundi(global_position.z)
+		last_y = Global.current_layer_y
 		Global.transition.emit()
+	
 	
 	move_and_slide()

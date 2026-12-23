@@ -5,19 +5,27 @@ extends StaticBody3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Global.transition.connect(check_layer)
+	Global.refresh_blocks.connect(refresh_block)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
-func check_layer():
-	var z_layer = round(position.z)
-	mesh.mesh.material.albedo_color.a = 1
+func refresh_block(target_mode: int):
+	var tween_time := .5
+	var target_a := 1.0
 	collision.disabled = false
-	if Global.current_mode == Global.Mode.TOP_DOWN:
-		await Global.transitioned
-		mesh.mesh.material.albedo_color.a = 1 - clamp(abs(Global.current_layer_z - z_layer) * 0.2, 0, 1)
-		collision.disabled = z_layer != Global.current_layer_z
+	match target_mode:
+		Global.Mode.TOP_DOWN:
+			var y_layer = round(position.y)
+			target_a = 1 - clamp(abs(Global.current_layer_y - y_layer) * 0.2, 0, 1)
+			
+		Global.Mode.SIDE_SCROLLING:
+			var z_layer = round(position.z)
+			collision.disabled = z_layer != Global.current_layer_z
+			target_a = 1 - clamp(abs(Global.current_layer_z - z_layer) * 0.25, 0, 1)
+	
+	var t = create_tween().set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT).set_parallel()
+	t.tween_property(mesh.mesh.material, "albedo_color:a", target_a, tween_time)
 		

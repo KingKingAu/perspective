@@ -16,6 +16,7 @@ var cam_rots = {
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.transition.connect(transition)
+	Global.transition.emit()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -31,6 +32,8 @@ func transition():
 		Global.Mode.TOP_DOWN:
 			target_mode = Global.Mode.SIDE_SCROLLING
 	
+	Global.refresh_blocks.emit(target_mode)
+	
 	Global.current_mode = Global.Mode.TRANSITION
 	var t = create_tween().set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT).set_parallel()
 	var tween_time = 1
@@ -39,4 +42,4 @@ func transition():
 	t.tween_property(player, "global_position:z", Global.current_layer_z, tween_time)
 	await t.finished
 	Global.current_mode = target_mode
-	Global.transitioned.emit()
+	
