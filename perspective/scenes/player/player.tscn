@@ -270,7 +270,7 @@ material = SubResource("ShaderMaterial_dovo2")
 position = Vector2(80, 120)
 sprite_frames = SubResource("SpriteFrames_x7p2l")
 animation = &"walk_side"
-frame_progress = 0.9506859
+frame_progress = 0.03867286
 
 [node name="coyote" type="Timer" parent="." unique_id=1433670810]
 one_shot = true

@@ -3,7 +3,7 @@ extends CharacterBody3D
 @export var SPEED = 5.0
 
 @export_group("Nodes")
-@export var main: Node2D
+@export var main: Node3D
 @export var anim: AnimatedSprite2D
 @export var sprite: Sprite3D
 @export var sprite_initial_scale := Vector3.ONE
@@ -15,21 +15,17 @@ extends CharacterBody3D
 @export var coyote_timer: Timer
 @export var jump_buffer_timer: Timer
 
-enum Mode {SIDE_SCROLLING, TOP_DOWN, TRANSITION}
-var current_mode := Mode.SIDE_SCROLLING
-
 var was_on_floor := false
 
-
 func _physics_process(delta: float) -> void:
-	match current_mode:
-		Mode.SIDE_SCROLLING:
+	match Global.current_mode:
+		Global.Mode.SIDE_SCROLLING:
 			var direction := Input.get_axis("left", "right")
 			if direction:
 				velocity.x = direction * SPEED
 				if direction > 0:
 					anim.flip_h = true
-				else:
+				elif direction < 0:
 					anim.flip_h = false
 				anim.play("walk_side")
 				if !is_on_floor():
@@ -53,30 +49,59 @@ func _physics_process(delta: float) -> void:
 			elif Input.is_action_just_released("jump") and velocity.y > 0:
 				velocity.y /= 2.0
 			
-			if !is_on_floor():
-				velocity += get_gravity() * delta
-				sprite.scale = sprite.scale.lerp(sprite_initial_scale * Vector3(0.65, 1.35, 1), 20.0 * delta)
-			
-			if is_on_floor() and !was_on_floor:
-				sprite.scale = sprite_initial_scale * Vector3(1.35, 0.65, 1)
-			
-			was_on_floor = is_on_floor()
-			
-			sprite.scale = sprite.scale.lerp(sprite_initial_scale * Vector3.ONE, delta * 20.0)
-			
 			velocity.z = 0
 		
-		Mode.TOP_DOWN:
+		Global.Mode.TOP_DOWN:
+			
 			# Get the input direction and handle the movement/deceleration.
 			# As good practice, you should replace UI actions with custom gameplay actions.
-			var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+			var input_dir := Input.get_vector("left", "right", "up", "down")
 			var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 			if direction:
 				velocity.x = direction.x * SPEED
 				velocity.z = direction.z * SPEED
+				
+				if direction.x:
+					if direction.x > 0:
+						anim.flip_h = true
+					elif direction.x < 0:
+						anim.flip_h = false
+					
+					if direction.z > 0:
+						anim.play("walk_front_diagonal")
+					elif direction.z < 0:
+						anim.play("walk_back_diagonal")
+					else:
+						anim.play("walk_side")
+				else:
+					if direction.z > 0:
+						anim.play("walk_front")
+					elif direction.z < 0:
+						anim.play("walk_back")
+				
 			else:
 				velocity.x = move_toward(velocity.x, 0, SPEED)
 				velocity.z = move_toward(velocity.z, 0, SPEED)
-			velocity.y = 0
+				
+				var idle_anim = anim.animation.replace("walk", "idle")
+				anim.play(idle_anim)
+				
+			
+		Global.Mode.TRANSITION:
+			velocity = Vector3.ZERO
+			anim.pause()
+	
+	if !is_on_floor():
+		velocity += get_gravity() * delta
+		sprite.scale = sprite.scale.lerp(sprite_initial_scale * Vector3(0.65, 1.35, 1), 20.0 * delta)
+	
+	if is_on_floor() and !was_on_floor:
+		sprite.scale = sprite_initial_scale * Vector3(1.35, 0.65, 1)
+	
+	was_on_floor = is_on_floor()
+	sprite.scale = sprite.scale.lerp(sprite_initial_scale * Vector3.ONE, delta * 20.0)
+	
+	if Input.is_action_just_pressed("transition"):
+		main.transition()
 	
 	move_and_slide()

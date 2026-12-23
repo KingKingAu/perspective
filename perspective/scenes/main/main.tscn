@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccftvc5d37obc"]
 
 [ext_resource type="PackedScene" uid="uid://busbnuw6a4ia8" path="res://scenes/block/block.tscn" id="1_iuonh"]
+[ext_resource type="Script" uid="uid://btkv0l6etjn5" path="res://scenes/main/main.gd" id="1_k2fmo"]
 [ext_resource type="PackedScene" uid="uid://bibg6n7vuwpt7" path="res://scenes/player/player.tscn" id="2_k2fmo"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vom5j"]
@@ -14,12 +15,10 @@ sky_material = SubResource("ProceduralSkyMaterial_vom5j")
 background_mode = 2
 sky = SubResource("Sky_hyk8p")
 
-[node name="main" type="Node3D" unique_id=1604494965]
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1501490684]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 8)
-projection = 1
-size = 20.0
+[node name="main" type="Node3D" unique_id=1604494965 node_paths=PackedStringArray("cam", "player")]
+script = ExtResource("1_k2fmo")
+cam = NodePath("player/Camera3D")
+player = NodePath("player")
 
 [node name="world" type="Node3D" parent="." unique_id=106029063]
 
@@ -63,5 +62,281 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
 [node name="block10" parent="world/level" unique_id=1600696332 instance=ExtResource("1_iuonh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
 
-[node name="player" parent="." unique_id=451196366 instance=ExtResource("2_k2fmo")]
+[node name="block11" parent="world/level" unique_id=2138202867 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -1)
+
+[node name="block12" parent="world/level" unique_id=993523577 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1)
+
+[node name="block13" parent="world/level" unique_id=1007315334 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+
+[node name="block14" parent="world/level" unique_id=47303682 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="block15" parent="world/level" unique_id=410912771 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+
+[node name="block16" parent="world/level" unique_id=1158592920 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -1)
+
+[node name="block17" parent="world/level" unique_id=624621923 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1)
+
+[node name="block18" parent="world/level" unique_id=699590984 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -1)
+
+[node name="block19" parent="world/level" unique_id=1943790495 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -1)
+
+[node name="block20" parent="world/level" unique_id=42246284 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -1)
+
+[node name="block21" parent="world/level" unique_id=196287905 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2)
+
+[node name="block22" parent="world/level" unique_id=1495127638 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+
+[node name="block23" parent="world/level" unique_id=866788361 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -2)
+
+[node name="block24" parent="world/level" unique_id=1066476685 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="block25" parent="world/level" unique_id=1559303500 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -2)
+
+[node name="block26" parent="world/level" unique_id=173218092 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2)
+
+[node name="block27" parent="world/level" unique_id=1320172444 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+
+[node name="block28" parent="world/level" unique_id=1202036802 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -2)
+
+[node name="block29" parent="world/level" unique_id=153772081 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -2)
+
+[node name="block30" parent="world/level" unique_id=1127807093 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+
+[node name="block31" parent="world/level" unique_id=1337360211 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -3)
+
+[node name="block32" parent="world/level" unique_id=1576135557 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
+
+[node name="block33" parent="world/level" unique_id=1411894862 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -3)
+
+[node name="block34" parent="world/level" unique_id=899101095 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="block35" parent="world/level" unique_id=1918241296 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -3)
+
+[node name="block36" parent="world/level" unique_id=618730390 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3)
+
+[node name="block37" parent="world/level" unique_id=1766189260 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -3)
+
+[node name="block38" parent="world/level" unique_id=1346612855 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -3)
+
+[node name="block39" parent="world/level" unique_id=1441776690 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -3)
+
+[node name="block40" parent="world/level" unique_id=1742646768 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -3)
+
+[node name="block41" parent="world/level" unique_id=152333251 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -4)
+
+[node name="block42" parent="world/level" unique_id=1065771718 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+
+[node name="block43" parent="world/level" unique_id=687741184 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -4)
+
+[node name="block44" parent="world/level" unique_id=359326688 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="block45" parent="world/level" unique_id=239322965 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4)
+
+[node name="block46" parent="world/level" unique_id=1624655175 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -4)
+
+[node name="block47" parent="world/level" unique_id=108822068 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -4)
+
+[node name="block48" parent="world/level" unique_id=1277692167 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="block49" parent="world/level" unique_id=1068327874 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -4)
+
+[node name="block50" parent="world/level" unique_id=1161387450 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -4)
+
+[node name="block51" parent="world/level" unique_id=1817090849 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5)
+
+[node name="block52" parent="world/level" unique_id=305117541 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -5)
+
+[node name="block53" parent="world/level" unique_id=994258964 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -5)
+
+[node name="block54" parent="world/level" unique_id=1383783966 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+
+[node name="block55" parent="world/level" unique_id=1621307644 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -5)
+
+[node name="block56" parent="world/level" unique_id=1338029714 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -5)
+
+[node name="block57" parent="world/level" unique_id=2006948625 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -5)
+
+[node name="block58" parent="world/level" unique_id=691666068 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -5)
+
+[node name="block59" parent="world/level" unique_id=1664430573 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+
+[node name="block60" parent="world/level" unique_id=514277692 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -5)
+
+[node name="block61" parent="world/level" unique_id=1325636746 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -6)
+
+[node name="block62" parent="world/level" unique_id=1424417880 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -6)
+
+[node name="block63" parent="world/level" unique_id=632493319 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -6)
+
+[node name="block64" parent="world/level" unique_id=1895414940 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="block65" parent="world/level" unique_id=457611396 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -6)
+
+[node name="block66" parent="world/level" unique_id=1219988734 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -6)
+
+[node name="block67" parent="world/level" unique_id=683052459 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -6)
+
+[node name="block68" parent="world/level" unique_id=1606880582 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -6)
+
+[node name="block69" parent="world/level" unique_id=1383712224 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -6)
+
+[node name="block70" parent="world/level" unique_id=592809639 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
+
+[node name="block71" parent="world/level" unique_id=1866395982 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -7)
+
+[node name="block72" parent="world/level" unique_id=1449906181 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -7)
+
+[node name="block73" parent="world/level" unique_id=2076472530 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -7)
+
+[node name="block74" parent="world/level" unique_id=1678812770 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+
+[node name="block75" parent="world/level" unique_id=1808012939 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -7)
+
+[node name="block76" parent="world/level" unique_id=1794865824 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -7)
+
+[node name="block77" parent="world/level" unique_id=2058395850 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -7)
+
+[node name="block78" parent="world/level" unique_id=489446693 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -7)
+
+[node name="block79" parent="world/level" unique_id=2085498341 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -7)
+
+[node name="block80" parent="world/level" unique_id=1795025046 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -7)
+
+[node name="block81" parent="world/level" unique_id=1658151335 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -8)
+
+[node name="block82" parent="world/level" unique_id=945368288 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -8)
+
+[node name="block83" parent="world/level" unique_id=1833769250 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -8)
+
+[node name="block84" parent="world/level" unique_id=934839117 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="block85" parent="world/level" unique_id=1570229026 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -8)
+
+[node name="block86" parent="world/level" unique_id=1275384764 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -8)
+
+[node name="block87" parent="world/level" unique_id=768594451 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -8)
+
+[node name="block88" parent="world/level" unique_id=914430267 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
+
+[node name="block89" parent="world/level" unique_id=1182163345 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -8)
+
+[node name="block90" parent="world/level" unique_id=1475390752 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -8)
+
+[node name="block91" parent="world/level" unique_id=573064986 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -9)
+
+[node name="block92" parent="world/level" unique_id=726027269 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -9)
+
+[node name="block93" parent="world/level" unique_id=2116398761 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -9)
+
+[node name="block94" parent="world/level" unique_id=1012523039 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
+
+[node name="block95" parent="world/level" unique_id=1759890947 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -9)
+
+[node name="block96" parent="world/level" unique_id=1362149771 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -9)
+
+[node name="block97" parent="world/level" unique_id=526468007 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -9)
+
+[node name="block98" parent="world/level" unique_id=2081318308 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -9)
+
+[node name="block99" parent="world/level" unique_id=1021515181 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -9)
+
+[node name="block100" parent="world/level" unique_id=183013426 instance=ExtResource("1_iuonh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -9)
+
+[node name="player" parent="." unique_id=451196366 node_paths=PackedStringArray("main") instance=ExtResource("2_k2fmo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+main = NodePath("..")
+
+[node name="Camera3D" type="Camera3D" parent="player" unique_id=1501490684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+projection = 1
+size = 20.0
