@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cgoojfne2v86o"]
+
+[ext_resource type="Script" uid="uid://ct2mef4orf6ni" path="res://scenes/main/world/room/room.gd" id="1_30mlu"]
+[ext_resource type="Texture2D" uid="uid://cddeb4aolijeq" path="res://icon.svg" id="2_mh3m7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4pwnc"]
+size = Vector3(16, 16, 14)
+
+[node name="room" type="Area3D" unique_id=281478559 node_paths=PackedStringArray("respawn_point") groups=["rooms"]]
+script = ExtResource("1_30mlu")
+respawn_point = NodePath("respawn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=346239094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+shape = SubResource("BoxShape3D_4pwnc")
+debug_color = Color(0.58693784, 0.37782946, 1, 1)
+
+[node name="respawn" type="Marker3D" parent="." unique_id=152590680]
+
+[node name="Sprite3D" type="Sprite3D" parent="respawn" unique_id=749047873]
+billboard = 1
+texture = ExtResource("2_mh3m7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

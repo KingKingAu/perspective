@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://c4l5uanwygk02"]
+
+[ext_resource type="PackedScene" uid="uid://busbnuw6a4ia8" path="res://scenes/block/block.tscn" id="1_h5l7f"]
+[ext_resource type="Script" uid="uid://b7ncde6x8cotw" path="res://scenes/main/world/portal/portal.gd" id="1_ueuw3"]
+[ext_resource type="Shader" uid="uid://bse0jxqfnlmtj" path="res://assets/shaders/portal.gdshader" id="2_ujmxh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ujmxh"]
+size = Vector3(2, 3, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yn5mt"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ujmxh")
+shader_parameter/color_one = Color(0.7568905, 0.64871293, 0.99899334, 1)
+shader_parameter/color_two = Color(0.3163294, 0.17247728, 0.38771698, 1)
+shader_parameter/color_falloff = 1.0
+shader_parameter/transparency_falloff = 1.0
+shader_parameter/depth_amount = 1.0
+shader_parameter/layers = 10
+shader_parameter/radius = 0.6000000285
+shader_parameter/radius_reduction = 0.1
+shader_parameter/radius_reduction_type = 0
+shader_parameter/vary_radius = true
+shader_parameter/radius_variation = 0.1
+shader_parameter/radius_speed_variation = 1.0
+shader_parameter/radius_variation_offset = 1.0
+shader_parameter/radius_random_offset = true
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/pixel_size = 10.0
+shader_parameter/resolution = Vector2(512, 512)
+shader_parameter/dither_offset = Vector2(2, 0)
+shader_parameter/bayer_size = 2
+shader_parameter/interpolate = true
+shader_parameter/falloff = 2.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_ujmxh"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_yn5mt")
+size = Vector2(2, 3)
+
+[node name="portal" type="Area3D" unique_id=930890083 node_paths=PackedStringArray("mesh", "collision")]
+script = ExtResource("1_ueuw3")
+mesh = NodePath("MeshInstance3D")
+collision = NodePath("CollisionShape3D")
+colour1 = Color(0.75686276, 0.6509804, 1, 1)
+colour2 = Color(0.31764707, 0.16862746, 0.3882353, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1110761996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_ujmxh")
+
+[node name="gate" type="Node3D" parent="." unique_id=339600405]
+
+[node name="block" parent="gate" unique_id=1317118464 instance=ExtResource("1_h5l7f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.5, 0)
+
+[node name="block2" parent="gate" unique_id=433131817 instance=ExtResource("1_h5l7f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.5, 0)
+
+[node name="block3" parent="gate" unique_id=1549835628 instance=ExtResource("1_h5l7f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.5, 0)
+
+[node name="block4" parent="gate" unique_id=3872768 instance=ExtResource("1_h5l7f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.5, 0)
+
+[node name="block5" parent="gate" unique_id=363279936 instance=ExtResource("1_h5l7f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.5, 0)
+
+[node name="block6" parent="gate" unique_id=1891655786 instance=ExtResource("1_h5l7f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.5, 0)
+
+[node name="block7" parent="gate" unique_id=230134875 instance=ExtResource("1_h5l7f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.5, 0)
+
+[node name="block8" parent="gate" unique_id=1803970985 instance=ExtResource("1_h5l7f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.5, 0)
+
+[node name="block9" parent="gate" unique_id=1673953069 instance=ExtResource("1_h5l7f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.5, 0)
+
+[node name="block10" parent="gate" unique_id=1888178194 instance=ExtResource("1_h5l7f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 3.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=258112187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("QuadMesh_ujmxh")

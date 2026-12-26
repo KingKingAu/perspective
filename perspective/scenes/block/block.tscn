@@ -2,9 +2,22 @@
 
 [ext_resource type="Script" uid="uid://c7732ganr07qv" path="res://scenes/block/block.gd" id="1_c27ow"]
 
+[sub_resource type="Gradient" id="Gradient_c27ow"]
+offsets = PackedFloat32Array(0.999, 1)
+colors = PackedColorArray(0.9709602, 0.9578497, 0.9949365, 1, 0.05776523, 0.25587687, 0.28753603, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vpped"]
+gradient = SubResource("Gradient_c27ow")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rfxuc"]
 resource_local_to_scene = true
 transparency = 1
+albedo_texture = SubResource("GradientTexture2D_vpped")
+uv1_offset = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_yksjm"]
 resource_local_to_scene = true

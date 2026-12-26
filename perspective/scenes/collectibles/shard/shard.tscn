@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://djqmvsvmr751v"]
+
+[ext_resource type="Shader" uid="uid://bsjb6rcgpuiwg" path="res://assets/shaders/shard.gdshader" id="1_50gr6"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_50gr6"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8atll"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_50gr6")
+seamless = true
+in_3d_space = true
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8atll"]
+render_priority = 0
+shader = ExtResource("1_50gr6")
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_8atll")
+shader_parameter/normal_depth = 0.5
+shader_parameter/color_compression = 5.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_50gr6"]
+top_radius = 0.0
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6q06x"]
+
+[node name="shard" type="Area3D" unique_id=1628362999]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=2087219616]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_8atll")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="CSGCombiner3D" unique_id=1205953916]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -2.1855694e-08, 0.5)
+mesh = SubResource("CylinderMesh_50gr6")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="CSGCombiner3D" unique_id=361246078]
+transform = Transform3D(-1, 8.742278e-08, 0, 3.821371e-15, 4.371139e-08, -1, -8.742278e-08, -1, -4.371139e-08, 0, 2.1855694e-08, -0.5)
+mesh = SubResource("CylinderMesh_50gr6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=207840106]
+shape = SubResource("CylinderShape3D_6q06x")
