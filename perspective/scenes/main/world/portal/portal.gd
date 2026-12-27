@@ -7,7 +7,10 @@ extends Area3D
 @export var colour2 := Color("000000ff")
 
 @export var player: CharacterBody3D
-@export var teleport_coords: Vector3
+@export var teleport_coords: Marker3D
+
+@export var shard_count_to_activate := 3
+@export var active := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,6 +25,8 @@ func _process(delta: float) -> void:
 	pass
 
 func refresh_portal(target_mode: int):
+	active = player.main.shard_count >= shard_count_to_activate
+	mesh.visible = active
 	var tween_time := .5
 	var target_a := 1.0
 	collision.disabled = false
@@ -43,5 +48,5 @@ func refresh_portal(target_mode: int):
 	
 
 func _on_body_entered(body: Node3D) -> void:
-	if body == player:
-		player.global_position = teleport_coords
+	if body == player and active:
+		player.global_position = teleport_coords.global_position

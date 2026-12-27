@@ -34,6 +34,8 @@ var types = [
 
 var sky_material: ProceduralSkyMaterial
 
+var shard_count := 0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if environment.environment.sky.sky_material:

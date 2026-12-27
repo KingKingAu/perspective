@@ -44,6 +44,9 @@ mesh = NodePath("MeshInstance3D")
 collision = NodePath("CollisionShape3D")
 colour1 = Color(0.75686276, 0.6509804, 1, 1)
 colour2 = Color(0.31764707, 0.16862746, 0.3882353, 1)
+teleport_coords = null
+shard_count_to_activate = null
+active = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1110761996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

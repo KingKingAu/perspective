@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+# able to see player through walls material thing https://www.youtube.com/watch?v=4F6_fzawAq0
+
 signal room_changed(room)
 
 @export var SPEED := 5.0

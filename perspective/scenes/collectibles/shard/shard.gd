@@ -14,5 +14,5 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body == player:
-		#add 1 to shard count
+		player.main.shard_count += 1
 		queue_free()

@@ -307,6 +307,18 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yyfjg"]
+transparency = 1
+no_depth_test = true
+albedo_color = Color(1, 1, 1, 0)
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_ow5a4"]
+material = SubResource("StandardMaterial3D_yyfjg")
+radius = 2.0
+height = 4.0
+
 [node name="player" type="CharacterBody3D" unique_id=451196366 node_paths=PackedStringArray("anim", "sprite", "coyote_timer", "jump_buffer_timer")]
 script = ExtResource("1_gmlin")
 anim = NodePath("SubViewport/AnimatedSprite2D")
@@ -343,3 +355,6 @@ sprite_frames = SubResource("SpriteFrames_x7p2l")
 animation = &"idle_front"
 frame_progress = 0.77141
 offset = Vector2(40, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=874439788]
+mesh = SubResource("SphereMesh_ow5a4")
