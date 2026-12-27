@@ -143,11 +143,18 @@ func _physics_process(delta: float) -> void:
 		Global.transition.emit()
 	
 	move_and_slide()
+	
+	if current_room:
+		if global_position.y < current_room.global_position.y-10:
+			respawn()
 
 func respawn():
-	match Global.current_mode:
-		Global.Mode.SIDE_SCROLLING:
-			global_position.x = current_room.respawn_point.global_position.x
-			global_position.y = current_room.respawn_point.global_position.y
-		Global.Mode.TOP_DOWN:
-			global_position = current_room.respawn_point.global_position
+	if Global.current_mode == Global.Mode.SIDE_SCROLLING:
+		Input.action_press("transition")
+	global_position = current_room.respawn_point.global_position
+	#match Global.current_mode:
+	#	Global.Mode.SIDE_SCROLLING:
+	#		global_position.x = current_room.respawn_point.global_position.x
+	#		global_position.y = current_room.respawn_point.global_position.y
+	#	Global.Mode.TOP_DOWN:
+			#global_position = current_room.respawn_point.global_position

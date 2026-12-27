@@ -41,6 +41,8 @@ func _ready() -> void:
 	
 	Global.transition.connect(transition)
 	Global.transition.emit()
+	Global.transition.emit()
+	Global.transition.emit()
 	player.room_changed.connect(room_changed)
 
 

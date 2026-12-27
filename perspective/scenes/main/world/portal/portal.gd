@@ -41,3 +41,7 @@ func refresh_portal(target_mode: int):
 	t.tween_property(mesh.mesh.material, "shader_parameter/color_one:a", target_a, tween_time)
 	t.tween_property(mesh.mesh.material, "shader_parameter/color_two:a", target_a, tween_time)
 	
+
+func _on_body_entered(body: Node3D) -> void:
+	if body == player:
+		player.global_position = teleport_coords
