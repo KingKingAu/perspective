@@ -38,6 +38,7 @@ NO JUMPING (but gravity exists)
 - **Making Nova move a bit even when idle:** [Displacement Animation](https://godotshaders.com/shader/random-displacement-animation-easy-ui-animation/)
 - **Shard Shader:** [Holographic Light Effect](https://godotshaders.com/shader/holographic-light-effect/)
 - **Portal Shader:** [Dither Portals](https://godotshaders.com/shader/dither-portals/)
+- **See Player Through Walls:** [How to see player through walls - Learn Godot 4 3D - no talking](https://www.youtube.com/watch?v=4F6_fzawAq0)
 - AI was used (Gemini) as a search engine tool
 
 ---
