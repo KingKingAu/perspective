@@ -8,15 +8,15 @@ A puzzle platformer where you shift between side scrolling and top down to colle
 
 ### Controls & Instructions
 
-_SHIFT to shift between modes
-_
-**SIDE SCROLLING:
-**
+_SHIFT to shift between modes_
+
+**SIDE SCROLLING:**
+
 A/D to move
 SPACE to jump
 
-**TOP DOWN:
-**
+**TOP DOWN:**
+
 WASD to move
 NO JUMPING (but gravity exists)
 
