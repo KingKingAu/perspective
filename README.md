@@ -1,5 +1,7 @@
 # PERSPECTIVE
 
+THIS IS JUST A DEMO AND IS NOT COMPLETE!!!
+
 A puzzle platformer where you shift between side scrolling and top down to collect shards and complete levels
 
 **[PLAY HERE!](https://kingkingau.github.io/perspective/)**
